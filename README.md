@@ -8,6 +8,7 @@ Proiect pentru cursul „Medii și instrumente de programare”.
 - **Cursuri:** nume, profesor, ziua și ora cursului.
 - **Teme:** titlu, descriere, deadline (dată și oră), stare (de făcut, în lucru, realizată). Bifa marchează tema ca realizată.
 - **Notițe:** text liber la o temă sau la un curs, cu data creării.
+- **Materiale de curs:** încărcare de PDF, PowerPoint (.ppt, .pptx) sau Word (.doc, .docx), max. 20 MB, din pagina cursului.
 - **Deadline-uri:** pagina de start arată temele urgente (depășite sau în următoarele 3 zile) și procentul de teme realizate.
 - **Vederi rapide:** azi, următoarele 7 zile, depășite. Filtre după curs și stare.
 - **Calendar:** click pe data și ora din bara de sus. Zilele cu deadline au o bulină.
@@ -61,6 +62,7 @@ organizator/        setările proiectului Django
 cursuri/            aplicația: modele, formulare, vederi, teste
   templates/        paginile HTML
   static/           CSS și imaginile pentru stickere
+media/              materialele de curs încărcate (se creează automat)
 docs/diagrame-uml.md  diagrama de cazuri de utilizare și de clase
 ```
 
