@@ -10,85 +10,90 @@
 <body>
 {% with g=request.resolver_match.url_name %}
   <div class="fundal-stickere" aria-hidden="true">
-{% if g == 'acasa' %}
-  <div class="fundal-set f-acasa">
-    <img class="st" src="{% static 'cursuri/img/cafea-neagra.png' %}" alt="">
-    <img class="st" src="{% static 'cursuri/img/ceasca-aurie.png' %}" alt="">
-    <img class="st" src="{% static 'cursuri/img/carte-felinar.png' %}" alt="">
-    <img class="st" src="{% static 'cursuri/img/lumanare.png' %}" alt="">
-    <img class="st" src="{% static 'cursuri/img/caiet.png' %}" alt="">
-    <img class="st" src="{% static 'cursuri/img/microscop.png' %}" alt="">
-    <img class="st" src="{% static 'cursuri/img/leopard.png' %}" alt="">
-    <img class="st" src="{% static 'cursuri/img/creier.png' %}" alt="">
-    <img class="st" src="{% static 'cursuri/img/regina-sah.png' %}" alt="">
-    <img class="st" src="{% static 'cursuri/img/turnul-eiffel.png' %}" alt="">
+    {% if g == 'acasa' %}
+    <div class="fundal-set f-acasa">
+      <img class="st" src="{% static 'cursuri/img/cafea-neagra.png' %}" alt="">
+      <img class="st" src="{% static 'cursuri/img/ceasca-aurie.png' %}" alt="">
+      <img class="st" src="{% static 'cursuri/img/carte-felinar.png' %}" alt="">
+      <img class="st" src="{% static 'cursuri/img/lumanare.png' %}" alt="">
+      <img class="st" src="{% static 'cursuri/img/caiet.png' %}" alt="">
+      <img class="st" src="{% static 'cursuri/img/microscop.png' %}" alt="">
+      <img class="st" src="{% static 'cursuri/img/leopard.png' %}" alt="">
+      <img class="st" src="{% static 'cursuri/img/creier.png' %}" alt="">
+      <img class="st" src="{% static 'cursuri/img/regina-sah.png' %}" alt="">
+      <img class="st" src="{% static 'cursuri/img/turnul-eiffel.png' %}" alt="">
+    </div>
+    {% elif g == 'curs_lista' or g == 'curs_detaliu' or g == 'curs_nou' or g == 'curs_editeaza' %}
+    <div class="fundal-set f-cursuri">
+      <img class="st" src="{% static 'cursuri/img/clama-aurie.png' %}" alt="">
+      <img class="st" src="{% static 'cursuri/img/ziar.png' %}" alt="">
+      <img class="st" src="{% static 'cursuri/img/ochelari.png' %}" alt="">
+      <img class="st" src="{% static 'cursuri/img/clama-lemn.png' %}" alt="">
+      <img class="st" src="{% static 'cursuri/img/carti.png' %}" alt="">
+      <img class="st" src="{% static 'cursuri/img/ceasca-neagra-2.png' %}" alt="">
+      <img class="st" src="{% static 'cursuri/img/git-it-girl.png' %}" alt="">
+      <img class="st" src="{% static 'cursuri/img/developer-eticheta.png' %}" alt="">
+      <img class="st" src="{% static 'cursuri/img/math.png' %}" alt="">
+      <img class="st" src="{% static 'cursuri/img/vscode.png' %}" alt="">
+    </div>
+    {% elif g == 'teme_lista' or g == 'tema_nou' or g == 'tema_detaliu' or g == 'tema_editeaza' or g == 'tema_nou_curs' %}
+    <div class="fundal-set f-teme">
+      <img class="st" src="{% static 'cursuri/img/hartie-mototolita.png' %}" alt="">
+      <img class="st" src="{% static 'cursuri/img/casti.png' %}" alt="">
+      <img class="st" src="{% static 'cursuri/img/cafea-la-pahar.png' %}" alt="">
+      <img class="st" src="{% static 'cursuri/img/latte.png' %}" alt="">
+      <img class="st" src="{% static 'cursuri/img/clama-bordo.png' %}" alt="">
+      <img class="st" src="{% static 'cursuri/img/editor-br.png' %}" alt="">
+      <img class="st" src="{% static 'cursuri/img/python-logo.png' %}" alt="">
+      <img class="st" src="{% static 'cursuri/img/python-developer.png' %}" alt="">
+      <img class="st" src="{% static 'cursuri/img/funda-dolari.png' %}" alt="">
+      <img class="st" src="{% static 'cursuri/img/sarpe-acuarela.png' %}" alt="">
+    </div>
+    {% else %}
+    <div class="fundal-set f-altele">
+      <img class="st" src="{% static 'cursuri/img/ceasca-florala.png' %}" alt="">
+      <img class="st" src="{% static 'cursuri/img/cafea-cu-ziar.png' %}" alt="">
+      <img class="st" src="{% static 'cursuri/img/casti-ziar.png' %}" alt="">
+      <img class="st" src="{% static 'cursuri/img/github.png' %}" alt="">
+      <img class="st" src="{% static 'cursuri/img/calculator.png' %}" alt="">
+      <img class="st" src="{% static 'cursuri/img/ceasca-de-sus.png' %}" alt="">
+      <img class="st" src="{% static 'cursuri/img/tableta.png' %}" alt="">
+      <img class="st" src="{% static 'cursuri/img/calibrafie.png' %}" alt="">
+      <img class="st" src="{% static 'cursuri/img/developer-mic.png' %}" alt="">
+      <img class="st" src="{% static 'cursuri/img/python-text.png' %}" alt="">
+    </div>
+    {% endif %}
   </div>
-{% elif g == 'curs_lista' or g == 'curs_detaliu' or g == 'curs_nou' or g == 'curs_editeaza' %}
-  <div class="fundal-set f-cursuri">
-    <img class="st" src="{% static 'cursuri/img/clama-aurie.png' %}" alt="">
-    <img class="st" src="{% static 'cursuri/img/ziar.png' %}" alt="">
-    <img class="st" src="{% static 'cursuri/img/ochelari.png' %}" alt="">
-    <img class="st" src="{% static 'cursuri/img/clama-lemn.png' %}" alt="">
-    <img class="st" src="{% static 'cursuri/img/carti.png' %}" alt="">
-    <img class="st" src="{% static 'cursuri/img/ceasca-neagra-2.png' %}" alt="">
-    <img class="st" src="{% static 'cursuri/img/git-it-girl.png' %}" alt="">
-    <img class="st" src="{% static 'cursuri/img/developer-eticheta.png' %}" alt="">
-    <img class="st" src="{% static 'cursuri/img/math.png' %}" alt="">
-    <img class="st" src="{% static 'cursuri/img/vscode.png' %}" alt="">
-  </div>
-{% elif g == 'teme_lista' or g == 'tema_nou' or g == 'tema_detaliu' or g == 'tema_editeaza' or g == 'tema_nou_curs' %}
-  <div class="fundal-set f-teme">
-    <img class="st" src="{% static 'cursuri/img/hartie-mototolita.png' %}" alt="">
-    <img class="st" src="{% static 'cursuri/img/casti.png' %}" alt="">
-    <img class="st" src="{% static 'cursuri/img/cafea-la-pahar.png' %}" alt="">
-    <img class="st" src="{% static 'cursuri/img/latte.png' %}" alt="">
-    <img class="st" src="{% static 'cursuri/img/clama-bordo.png' %}" alt="">
-    <img class="st" src="{% static 'cursuri/img/editor-br.png' %}" alt="">
-    <img class="st" src="{% static 'cursuri/img/python-logo.png' %}" alt="">
-    <img class="st" src="{% static 'cursuri/img/python-developer.png' %}" alt="">
-    <img class="st" src="{% static 'cursuri/img/funda-dolari.png' %}" alt="">
-    <img class="st" src="{% static 'cursuri/img/sarpe-acuarela.png' %}" alt="">
-  </div>
-{% else %}
-  <div class="fundal-set f-altele">
-    <img class="st" src="{% static 'cursuri/img/ceasca-florala.png' %}" alt="">
-    <img class="st" src="{% static 'cursuri/img/cafea-cu-ziar.png' %}" alt="">
-    <img class="st" src="{% static 'cursuri/img/casti-ziar.png' %}" alt="">
-    <img class="st" src="{% static 'cursuri/img/github.png' %}" alt="">
-    <img class="st" src="{% static 'cursuri/img/calculator.png' %}" alt="">
-    <img class="st" src="{% static 'cursuri/img/ceasca-de-sus.png' %}" alt="">
-    <img class="st" src="{% static 'cursuri/img/tableta.png' %}" alt="">
-    <img class="st" src="{% static 'cursuri/img/calibrafie.png' %}" alt="">
-    <img class="st" src="{% static 'cursuri/img/developer-mic.png' %}" alt="">
-    <img class="st" src="{% static 'cursuri/img/python-text.png' %}" alt="">
-  </div>
-{% endif %}
-  </div>
-{% endwith %}
+
   <header class="topbar">
-    <a class="brand" href="{% url 'acasa' %}">Organizator</a>
+    <a class="brand" href="{% url 'acasa' %}"><span class="logo" aria-hidden="true">✎</span> Organizator</a>
+
     <div class="ceas-wrap">
-      <button type="button" class="ceas" id="ceas-btn" aria-label="Deschide calendarul">
-        <span id="ceas-data"></span><span class="ceas-ora" id="ceas-ora"></span>
+      <button type="button" class="ceas" id="ceas-btn" aria-expanded="false" aria-controls="calendar">
+        <span class="ceas-data" id="ceas-data"></span>
+        <span class="ceas-ora" id="ceas-ora"></span>
       </button>
       <div class="calendar" id="calendar" hidden></div>
     </div>
-    <nav>
-      <a href="{% url 'acasa' %}">Acasă</a>
-      <a href="{% url 'curs_lista' %}">Cursuri</a>
-      <a href="{% url 'teme_lista' %}">Teme</a>
-      <a class="btn" href="{% url 'curs_nou' %}">+ Curs</a>
+
+    <nav class="meniu" aria-label="Meniu principal">
+      <a href="{% url 'acasa' %}" class="{% if g == 'acasa' %}activ{% endif %}">Acasă</a>
+      <a href="{% url 'curs_lista' %}" class="{% if g == 'curs_lista' or g == 'curs_detaliu' or g == 'curs_nou' or g == 'curs_editeaza' %}activ{% endif %}">Cursuri</a>
+      <a href="{% url 'teme_lista' %}" class="{% if g == 'teme_lista' or g == 'tema_nou' or g == 'tema_detaliu' or g == 'tema_editeaza' or g == 'tema_nou_curs' %}activ{% endif %}">Teme</a>
+      <a class="btn btn-mic" href="{% url 'curs_nou' %}">+ Curs</a>
     </nav>
   </header>
 
   <main class="container">
     {% if messages %}
-      <ul class="mesaje">
+      <ul class="mesaje" role="status">
         {% for m in messages %}<li class="{{ m.tags }}">{{ m }}</li>{% endfor %}
       </ul>
     {% endif %}
     {% block continut %}{% endblock %}
   </main>
+{% endwith %}
+
   {{ zile_cu_deadline|json_script:"zile-deadline" }}
   <script>
   (function () {
@@ -102,8 +107,8 @@
 
     function ceas() {
       const d = new Date();
-      dataEl.textContent = d.toLocaleDateString('ro-RO', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
-      oraEl.textContent = d.toLocaleTimeString('ro-RO', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      dataEl.textContent = d.toLocaleDateString('ro-RO', { weekday: 'short', day: 'numeric', month: 'short' });
+      oraEl.textContent = d.toLocaleTimeString('ro-RO', { hour: '2-digit', minute: '2-digit' });
     }
     function iso(y, m, d) {
       return y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
@@ -134,13 +139,16 @@
       if (luna > 11) { luna = 0; an++; }
       randeaza();
     });
-    btn.addEventListener('click', function () {
-      cal.hidden = !cal.hidden;
-      if (!cal.hidden) { an = azi.getFullYear(); luna = azi.getMonth(); randeaza(); }
-    });
+    function deschide(on) {
+      cal.hidden = !on;
+      btn.setAttribute('aria-expanded', String(on));
+      if (on) { an = azi.getFullYear(); luna = azi.getMonth(); randeaza(); }
+    }
+    btn.addEventListener('click', function () { deschide(cal.hidden); });
     document.addEventListener('click', function (e) {
-      if (!cal.contains(e.target) && !btn.contains(e.target)) cal.hidden = true;
+      if (!cal.hidden && !cal.contains(e.target) && !btn.contains(e.target)) deschide(false);
     });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') deschide(false); });
     ceas();
     setInterval(ceas, 1000);
   })();

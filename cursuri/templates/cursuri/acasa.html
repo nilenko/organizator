@@ -2,27 +2,79 @@
 {% block titlu %}Acasă{% endblock %}
 {% block continut %}
 <section class="hero">
-  <h1>Organizatorul meu</h1>
-  <p>{{ nr_cursuri }} cursuri · {{ nr_realizate }} teme realizate</p>
+  <div class="hero-text">
+    <p class="eticheta">{{ azi|date:"l, j F Y" }}</p>
+    <h1>{{ salut }}!</h1>
+    <p class="hero-sub">
+      {% if teme_azi %}Ai {{ teme_azi|length }} {% if teme_azi|length == 1 %}temă{% else %}teme{% endif %} cu deadline azi.{% else %}Nicio temă cu deadline azi.{% endif %}
+      {% if urgente %}{{ urgente|length }} {% if urgente|length == 1 %}urgentă{% else %}urgente{% endif %}.{% endif %}
+    </p>
+    <div class="actiuni">
+      <a class="btn" href="{% url 'tema_nou' %}">+ Temă nouă</a>
+      <a class="btn-sec" href="{% url 'curs_nou' %}">+ Curs</a>
+    </div>
+  </div>
+  <div class="progres" role="img" aria-label="{{ procent }}% din teme realizate">
+    <svg viewBox="0 0 120 120" aria-hidden="true">
+      <circle class="cerc-fundal" cx="60" cy="60" r="52"></circle>
+      <circle class="cerc-progres" cx="60" cy="60" r="52"
+              stroke-dasharray="326.7" stroke-dashoffset="{{ cerc_offset }}"></circle>
+    </svg>
+    <div class="progres-text">
+      <strong>{{ procent }}%</strong>
+      <span>{{ nr_realizate }} din {{ nr_teme }} teme</span>
+    </div>
+  </div>
 </section>
 
+<section class="statistici" aria-label="Sumar">
+  <a class="stat stat-moss" href="{% url 'curs_lista' %}">
+    <span class="stat-nr">{{ nr_cursuri }}</span><span class="stat-eticheta">cursuri</span>
+  </a>
+  <a class="stat stat-mulberry" href="{% url 'teme_lista' %}?vedere=depasite">
+    <span class="stat-nr">{{ urgente|length }}</span><span class="stat-eticheta">urgente</span>
+  </a>
+  <a class="stat stat-copper" href="{% url 'teme_lista' %}?vedere=azi">
+    <span class="stat-nr">{{ teme_azi|length }}</span><span class="stat-eticheta">azi</span>
+  </a>
+  <a class="stat stat-night" href="{% url 'teme_lista' %}?stare=realizata">
+    <span class="stat-nr">{{ nr_realizate }}</span><span class="stat-eticheta">realizate</span>
+  </a>
+</section>
+
+{% if teme_azi %}
 <section class="card">
-  <h2>Urgente (depășite sau în următoarele 3 zile)</h2>
+  <h2>Azi</h2>
+  <div class="tabel">
+    <table>
+      <thead><tr><th><span class="sr">Bifă</span></th><th>Temă</th><th>Curs</th><th>Deadline</th><th>Stare</th></tr></thead>
+      <tbody>{% for t in teme_azi %}{% include 'cursuri/_tema_rand.html' %}{% endfor %}</tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
+
+<section class="card">
+  <h2>Urgente <span class="sub">depășite sau în următoarele 3 zile</span></h2>
   {% if urgente %}
-  <table>
-    <thead><tr><th></th><th>Temă</th><th>Curs</th><th>Deadline</th><th>Stare</th></tr></thead>
-    <tbody>{% for t in urgente %}{% include 'cursuri/_tema_rand.html' %}{% endfor %}</tbody>
-  </table>
-  {% else %}<p class="gol">Nimic urgent.</p>{% endif %}
+  <div class="tabel">
+    <table>
+      <thead><tr><th><span class="sr">Bifă</span></th><th>Temă</th><th>Curs</th><th>Deadline</th><th>Stare</th></tr></thead>
+      <tbody>{% for t in urgente %}{% include 'cursuri/_tema_rand.html' %}{% endfor %}</tbody>
+    </table>
+  </div>
+  {% else %}<p class="gol">Nimic urgent. Bravo!</p>{% endif %}
 </section>
 
 <section class="card">
   <h2>Teme viitoare</h2>
   {% if viitoare %}
-  <table>
-    <thead><tr><th></th><th>Temă</th><th>Curs</th><th>Deadline</th><th>Stare</th></tr></thead>
-    <tbody>{% for t in viitoare %}{% include 'cursuri/_tema_rand.html' %}{% endfor %}</tbody>
-  </table>
+  <div class="tabel">
+    <table>
+      <thead><tr><th><span class="sr">Bifă</span></th><th>Temă</th><th>Curs</th><th>Deadline</th><th>Stare</th></tr></thead>
+      <tbody>{% for t in viitoare %}{% include 'cursuri/_tema_rand.html' %}{% endfor %}</tbody>
+    </table>
+  </div>
   {% else %}<p class="gol">Nicio temă viitoare.</p>{% endif %}
 </section>
 {% endblock %}
