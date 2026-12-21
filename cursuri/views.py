@@ -18,15 +18,38 @@ def _inapoi(request, implicit):
     return redirect(implicit)
 
 
+CERC = 2 * 3.14159265 * 52  # lungimea cercului progresului (r = 52)
+
+
+def _salut(acum):
+    ora = timezone.localtime(acum).hour
+    if ora < 12:
+        return "Bună dimineața"
+    if ora < 18:
+        return "Bună ziua"
+    return "Bună seara"
+
+
 def acasa(request):
     acum = timezone.now()
+    azi = timezone.localdate(acum)
     limita = acum + timedelta(days=3)
+    toate = Tema.objects.all()
     deschise = Tema.objects.select_related("curs").exclude(stare=Tema.Stare.REALIZATA)
+    nr_teme = toate.count()
+    nr_realizate = toate.filter(stare=Tema.Stare.REALIZATA).count()
+    procent = round(100 * nr_realizate / nr_teme) if nr_teme else 0
     return render(request, "cursuri/acasa.html", {
+        "salut": _salut(acum),
         "urgente": deschise.filter(deadline__lte=limita).order_by("deadline"),
         "viitoare": deschise.filter(deadline__gt=limita).order_by("deadline"),
+        "teme_azi": deschise.filter(deadline__date=azi).order_by("deadline"),
         "nr_cursuri": Curs.objects.count(),
-        "nr_realizate": Tema.objects.filter(stare=Tema.Stare.REALIZATA).count(),
+        "nr_teme": nr_teme,
+        "nr_realizate": nr_realizate,
+        "procent": procent,
+        "azi": azi,
+        "cerc_offset": round(CERC * (1 - procent / 100), 1),
     })
 
 
@@ -79,16 +102,30 @@ def teme_lista(request):
     teme = Tema.objects.select_related("curs")
     curs_id = request.GET.get("curs", "")
     stare = request.GET.get("stare", "")
+    vedere = request.GET.get("vedere", "toate")
+    acum = timezone.now()
+    azi = timezone.localdate(acum)
     if curs_id:
         teme = teme.filter(curs_id=curs_id)
     if stare:
         teme = teme.filter(stare=stare)
+    if vedere == "azi":
+        teme = teme.filter(deadline__date=azi).exclude(stare=Tema.Stare.REALIZATA)
+    elif vedere == "saptamana":
+        sfarsit = azi + timedelta(days=7)
+        teme = teme.filter(deadline__date__gte=azi, deadline__date__lte=sfarsit).exclude(
+            stare=Tema.Stare.REALIZATA)
+    elif vedere == "depasite":
+        teme = teme.filter(deadline__lt=acum).exclude(stare=Tema.Stare.REALIZATA)
+    else:
+        vedere = "toate"
     return render(request, "cursuri/teme_lista.html", {
         "teme": teme,
         "cursuri": Curs.objects.all(),
         "stari": Tema.Stare.choices,
         "curs_sel": curs_id,
         "stare_sel": stare,
+        "vedere_sel": vedere,
     })
 
 

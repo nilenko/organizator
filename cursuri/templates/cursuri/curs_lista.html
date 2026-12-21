@@ -2,23 +2,29 @@
 {% block titlu %}Cursuri{% endblock %}
 {% block continut %}
 <div class="antet">
-  <h1>Cursuri</h1>
+  <div>
+    <h1>Cursuri</h1>
+    <p class="subtitlu">Fiecare curs cu temele și notițele lui.</p>
+  </div>
   <a class="btn" href="{% url 'curs_nou' %}">+ Curs nou</a>
 </div>
 <section class="card">
   {% if cursuri %}
-  <table>
-    <thead><tr><th>Curs</th><th>Profesor</th><th>Teme</th></tr></thead>
-    <tbody>
-      {% for c in cursuri %}
-      <tr>
-        <td><a href="{% url 'curs_detaliu' c.pk %}">{{ c.nume }}</a></td>
-        <td>{{ c.profesor|default:"—" }}</td>
-        <td>{{ c.teme.count }}</td>
-      </tr>
-      {% endfor %}
-    </tbody>
-  </table>
-  {% else %}<p class="gol">Încă n-ai niciun curs. Adaugă primul.</p>{% endif %}
+  <div class="tabel">
+    <table>
+      <thead><tr><th>Curs</th><th>Profesor</th><th>Orar</th><th>Teme</th></tr></thead>
+      <tbody>
+        {% for c in cursuri %}
+        <tr>
+          <td><a href="{% url 'curs_detaliu' c.pk %}">{{ c.nume }}</a></td>
+          <td>{{ c.profesor|default:"—" }}</td>
+          <td>{{ c.orar|default:"—" }}</td>
+          <td>{{ c.teme.count }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}<p class="gol">Încă n-ai niciun curs. Adaugă primul din butonul „+ Curs”.</p>{% endif %}
 </section>
 {% endblock %}

@@ -33,14 +33,21 @@
   <h2>Notițe</h2>
   <form method="post" action="{% url 'notita_tema' tema.pk %}" class="formular-notita">
     {% csrf_token %}
+    <input type="hidden" name="next" value="{{ request.get_full_path }}">
     {{ form_notita.text }}
     <button class="btn">Salvează notița</button>
   </form>
   {% for n in notite %}
   <div class="notita">
     <p>{{ n.text|linebreaksbr }}</p>
-    <small>{{ n.creata_la|date:"d.m.Y H:i" }}</small>
-    <form method="post" action="{% url 'notita_sterge' n.pk %}">{% csrf_token %}<button class="btn-mic-pericol">Șterge</button></form>
+    <div class="notita-jos">
+      <small>{{ n.creata_la|date:"d.m.Y H:i" }}</small>
+      <form method="post" action="{% url 'notita_sterge' n.pk %}">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <button class="btn-mic-pericol">Șterge</button>
+      </form>
+    </div>
   </div>
   {% empty %}<p class="gol">Nicio notiță.</p>{% endfor %}
 </section>

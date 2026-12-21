@@ -2,32 +2,49 @@
 {% block titlu %}Teme{% endblock %}
 {% block continut %}
 <div class="antet">
-  <h1>Toate temele</h1>
+  <div>
+    <h1>Toate temele</h1>
+    <p class="subtitlu">Filtrează după curs, stare sau perioadă.</p>
+  </div>
   <a class="btn" href="{% url 'tema_nou' %}">+ Temă</a>
 </div>
 
-<form method="get" class="filtre card">
-  <select name="curs">
-    <option value="">Toate cursurile</option>
-    {% for c in cursuri %}
-      <option value="{{ c.pk }}" {% if curs_sel == c.pk|stringformat:"s" %}selected{% endif %}>{{ c.nume }}</option>
-    {% endfor %}
-  </select>
-  <select name="stare">
-    <option value="">Toate stările</option>
-    {% for value, label in stari %}
-      <option value="{{ value }}" {% if stare_sel == value %}selected{% endif %}>{{ label }}</option>
-    {% endfor %}
-  </select>
-  <button class="btn-sec">Filtrează</button>
+<nav class="vederi" aria-label="Perioadă">
+  <a class="chip {% if vedere_sel == 'toate' %}activ{% endif %}" href="?">Toate</a>
+  <a class="chip {% if vedere_sel == 'azi' %}activ{% endif %}" href="?vedere=azi">Azi</a>
+  <a class="chip {% if vedere_sel == 'saptamana' %}activ{% endif %}" href="?vedere=saptamana">Următoarele 7 zile</a>
+  <a class="chip {% if vedere_sel == 'depasite' %}activ{% endif %}" href="?vedere=depasite">Depășite</a>
+</nav>
+
+<form method="get" class="filtre card" aria-label="Filtre">
+  <input type="hidden" name="vedere" value="{{ vedere_sel }}">
+  <label class="camp">Curs
+    <select name="curs">
+      <option value="">Toate cursurile</option>
+      {% for c in cursuri %}
+        <option value="{{ c.pk }}" {% if curs_sel == c.pk|stringformat:"s" %}selected{% endif %}>{{ c.nume }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label class="camp">Stare
+    <select name="stare">
+      <option value="">Toate stările</option>
+      {% for value, label in stari %}
+        <option value="{{ value }}" {% if stare_sel == value %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <button class="btn-sec">Aplică</button>
 </form>
 
 <section class="card">
   {% if teme %}
-  <table>
-    <thead><tr><th></th><th>Temă</th><th>Curs</th><th>Deadline</th><th>Stare</th></tr></thead>
-    <tbody>{% for t in teme %}{% include 'cursuri/_tema_rand.html' %}{% endfor %}</tbody>
-  </table>
-  {% else %}<p class="gol">Nicio temă găsită.</p>{% endif %}
+  <div class="tabel">
+    <table>
+      <thead><tr><th><span class="sr">Bifă</span></th><th>Temă</th><th>Curs</th><th>Deadline</th><th>Stare</th></tr></thead>
+      <tbody>{% for t in teme %}{% include 'cursuri/_tema_rand.html' %}{% endfor %}</tbody>
+    </table>
+  </div>
+  {% else %}<p class="gol">Nicio temă găsită pentru filtrele alese.</p>{% endif %}
 </section>
 {% endblock %}

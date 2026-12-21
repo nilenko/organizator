@@ -6,8 +6,16 @@ from .models import Curs, Notita, Tema
 class CursForm(forms.ModelForm):
     class Meta:
         model = Curs
-        fields = ["nume", "profesor"]
-        labels = {"nume": "Numele cursului", "profesor": "Profesor"}
+        fields = ["nume", "profesor", "zi", "ora"]
+        labels = {
+            "nume": "Numele cursului",
+            "profesor": "Profesor",
+            "zi": "Ziua cursului",
+            "ora": "Ora",
+        }
+        widgets = {
+            "ora": forms.TimeInput(attrs={"type": "time"}, format="%H:%M"),
+        }
 
 
 class TemaForm(forms.ModelForm):
