@@ -1,6 +1,8 @@
 from datetime import timedelta
 
 from django.db import models
+from django.db.models.signals import post_delete
+from django.dispatch import receiver
 from django.utils import timezone
 
 
@@ -83,3 +85,43 @@ class Notita(models.Model):
 
     def __str__(self):
         return self.text[:50]
+
+
+def cale_material(instance, nume_fisier):
+    return f"materiale/curs_{instance.curs_id}/{nume_fisier}"
+
+
+class Material(models.Model):
+    """Fișier de curs (PDF, PowerPoint etc.) încărcat de student."""
+    curs = models.ForeignKey(Curs, on_delete=models.CASCADE, related_name="materiale")
+    fisier = models.FileField(upload_to=cale_material)
+    incarcat_la = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-incarcat_la"]
+        verbose_name_plural = "materiale"
+
+    def __str__(self):
+        return self.nume_afisare
+
+    @property
+    def nume_afisare(self):
+        return self.fisier.name.rsplit("/", 1)[-1]
+
+    @property
+    def extensie(self):
+        return self.nume_afisare.rsplit(".", 1)[-1].upper() if "." in self.nume_afisare else ""
+
+    @property
+    def dimensiune_kb(self):
+        try:
+            return round(self.fisier.size / 1024)
+        except (FileNotFoundError, OSError):
+            return 0
+
+
+@receiver(post_delete, sender=Material)
+def sterge_fisierul_de_pe_disc(sender, instance, **kwargs):
+    """Șterge fișierul de pe disc când materialul e șters (direct sau prin ștergerea cursului)."""
+    if instance.fisier:
+        instance.fisier.delete(save=False)

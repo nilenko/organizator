@@ -32,6 +32,33 @@
 </section>
 
 <section class="card">
+  <h2>Materiale de curs</h2>
+  <form method="post" action="{% url 'material_nou' curs.pk %}" enctype="multipart/form-data" class="incarcare">
+    {% csrf_token %}
+    <label class="camp-fisier">
+      <span>{{ form_material.fisier.label }}</span>
+      {{ form_material.fisier }}
+    </label>
+    <button class="btn">Încarcă fișierul</button>
+  </form>
+
+  {% if materiale %}
+  <ul class="lista-materiale">
+    {% for m in materiale %}
+    <li>
+      <span class="ext">{{ m.extensie }}</span>
+      <a href="{{ m.fisier.url }}" target="_blank" rel="noopener">{{ m.nume_afisare }}</a>
+      <small>{{ m.incarcat_la|date:"d.m.Y H:i" }} · {{ m.dimensiune_kb }} KB</small>
+      <form method="post" action="{% url 'material_sterge' m.pk %}" onsubmit="return confirm('Ștergi materialul?');">
+        {% csrf_token %}<button class="btn-mic-pericol">Șterge</button>
+      </form>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}<p class="gol">Niciun material încărcat încă.</p>{% endif %}
+</section>
+
+<section class="card">
   <h2>Notițe despre curs</h2>
   <form method="post" action="{% url 'notita_curs' curs.pk %}" class="formular-notita">
     {% csrf_token %}

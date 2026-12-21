@@ -4,3 +4,6 @@ __pycache__/
 *.pyc
 # baza de date locală (se creează cu migrate)
 db.sqlite3
+
+# fișierele încărcate de utilizator
+media/

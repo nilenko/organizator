@@ -6,8 +6,8 @@ from django.utils import timezone
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
 
-from .forms import CursForm, NotitaForm, TemaForm
-from .models import Curs, Notita, Tema
+from .forms import CursForm, MaterialForm, NotitaForm, TemaForm
+from .models import Curs, Material, Notita, Tema
 
 
 def _inapoi(request, implicit):
@@ -66,6 +66,8 @@ def curs_detaliu(request, pk):
         "teme": curs.teme.select_related("curs"),
         "notite": curs.notite.filter(tema__isnull=True),
         "form_notita": NotitaForm(),
+        "materiale": curs.materiale.all(),
+        "form_material": MaterialForm(),
     })
 
 
@@ -207,3 +209,31 @@ def notita_sterge(request, pk):
     get_object_or_404(Notita, pk=pk).delete()
     messages.success(request, "Notița a fost ștearsă.")
     return _inapoi(request, "acasa")
+
+
+# --- Materiale de curs -------------------------------------------------
+
+@require_POST
+def material_nou(request, curs_pk):
+    curs = get_object_or_404(Curs, pk=curs_pk)
+    form = MaterialForm(request.POST, request.FILES)
+    if form.is_valid():
+        material = form.save(commit=False)
+        material.curs = curs
+        material.save()
+        messages.success(request, f"Materialul „{material.nume_afisare}” a fost încărcat.")
+    else:
+        for eroare in form.errors.get("fisier", ["Fișierul nu a putut fi încărcat."]):
+            messages.error(request, eroare)
+    return redirect("curs_detaliu", pk=curs.pk)
+
+
+@require_POST
+def material_sterge(request, pk):
+    material = get_object_or_404(Material, pk=pk)
+    curs_pk = material.curs_id
+    nume = material.nume_afisare
+    material.fisier.delete(save=False)
+    material.delete()
+    messages.success(request, f"Materialul „{nume}” a fost șters.")
+    return redirect("curs_detaliu", pk=curs_pk)

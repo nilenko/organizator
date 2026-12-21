@@ -6,12 +6,17 @@ Rulare: python manage.py test cursuri -v 2
 """
 from datetime import time, timedelta
 
-from django.test import TestCase
+import os
+import shutil
+import tempfile
+
+from django.core.files.uploadedfile import SimpleUploadedFile
+from django.test import TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone
 
 from .context_processors import deadline_zile
-from .models import Curs, Notita, Tema
+from .models import Curs, Material, Notita, Tema
 
 
 class ModeleTest(TestCase):
@@ -244,3 +249,68 @@ class CalendarTest(TestCase):
 
     def test_fara_teme_lista_goala(self):
         self.assertEqual(deadline_zile(None)["zile_cu_deadline"], [])
+
+
+@override_settings(MEDIA_ROOT=tempfile.mkdtemp(prefix="organizator-test-"))
+class MaterialeTest(TestCase):
+    """Încărcarea, validarea și ștergerea materialelor de curs."""
+
+    @classmethod
+    def tearDownClass(cls):
+        from django.conf import settings
+        shutil.rmtree(settings.MEDIA_ROOT, ignore_errors=True)
+        super().tearDownClass()
+
+    def setUp(self):
+        self.curs = Curs.objects.create(nume="Medii")
+
+    def _fisier(self, nume, continut=b"%PDF-1.4 test"):
+        return SimpleUploadedFile(nume, continut)
+
+    def test_incarcare_pdf(self):
+        self.client.post(reverse("material_nou", args=[self.curs.pk]),
+                         {"fisier": self._fisier("curs-1.pdf")})
+        material = Material.objects.get()
+        self.assertEqual(material.curs, self.curs)
+        self.assertEqual(material.nume_afisare, "curs-1.pdf")
+        self.assertEqual(material.extensie, "PDF")
+        self.assertTrue(material.fisier.storage.exists(material.fisier.name))
+
+    def test_incarcare_powerpoint(self):
+        self.client.post(reverse("material_nou", args=[self.curs.pk]),
+                         {"fisier": self._fisier("prezentare.pptx")})
+        self.assertEqual(Material.objects.get().extensie, "PPTX")
+
+    def test_tip_nepermis_este_respins(self):
+        raspuns = self.client.post(reverse("material_nou", args=[self.curs.pk]),
+                                   {"fisier": self._fisier("virus.exe")}, follow=True)
+        self.assertFalse(Material.objects.exists())
+        self.assertContains(raspuns, "Tip de fișier nepermis")
+
+    def test_fara_fisier_nu_da_eroare(self):
+        raspuns = self.client.post(reverse("material_nou", args=[self.curs.pk]), {}, follow=True)
+        self.assertEqual(raspuns.status_code, 200)
+        self.assertFalse(Material.objects.exists())
+
+    def test_pagina_cursului_arata_materialul(self):
+        self.client.post(reverse("material_nou", args=[self.curs.pk]),
+                         {"fisier": self._fisier("curs-2.pdf")})
+        self.assertContains(self.client.get(reverse("curs_detaliu", args=[self.curs.pk])), "curs-2.pdf")
+
+    def test_stergere_material_sterge_si_fisierul(self):
+        self.client.post(reverse("material_nou", args=[self.curs.pk]),
+                         {"fisier": self._fisier("de-sters.pdf")})
+        material = Material.objects.get()
+        cale = material.fisier.path
+        raspuns = self.client.post(reverse("material_sterge", args=[material.pk]))
+        self.assertFalse(Material.objects.exists())
+        self.assertFalse(os.path.exists(cale))
+        self.assertRedirects(raspuns, reverse("curs_detaliu", args=[self.curs.pk]))
+
+    def test_stergerea_cursului_sterge_materialele_si_fisierele(self):
+        self.client.post(reverse("material_nou", args=[self.curs.pk]),
+                         {"fisier": self._fisier("x.pdf")})
+        cale = Material.objects.get().fisier.path
+        self.client.post(reverse("curs_sterge", args=[self.curs.pk]))
+        self.assertFalse(Material.objects.exists())
+        self.assertFalse(os.path.exists(cale))

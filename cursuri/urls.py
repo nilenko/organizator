@@ -22,4 +22,7 @@ urlpatterns = [
     path("teme/<int:tema_pk>/notite/", views.notita_nou, name="notita_tema"),
 
     path("notite/<int:pk>/sterge/", views.notita_sterge, name="notita_sterge"),
+
+    path("cursuri/<int:curs_pk>/materiale/", views.material_nou, name="material_nou"),
+    path("materiale/<int:pk>/sterge/", views.material_sterge, name="material_sterge"),
 ]

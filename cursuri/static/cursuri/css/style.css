@@ -389,3 +389,21 @@ select:focus, input:focus, textarea:focus { border-color: var(--copper); outline
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
+
+/* ---------- Materiale de curs ---------- */
+.incarcare { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin-bottom: 14px; }
+.camp-fisier { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 220px; font-size: 0.9rem; color: var(--text-discret); }
+.camp-fisier input[type=file] { min-height: 42px; padding: 8px; background: #fff; border: 1px dashed var(--linie); border-radius: var(--raza); font: inherit; }
+.lista-materiale { list-style: none; padding: 0; margin: 0; }
+.lista-materiale li {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px;
+  padding: 10px 14px; margin-bottom: 8px; background: #fff; border-radius: var(--raza);
+  border-left: 4px solid var(--copper);
+}
+.lista-materiale a { font-weight: 600; word-break: break-all; }
+.lista-materiale small { color: var(--text-discret); font-family: var(--font-cod); font-size: 0.78rem; }
+.lista-materiale form { margin: 0 0 0 auto; }
+.ext {
+  font-family: var(--font-cod); font-size: 0.72rem; text-transform: uppercase;
+  background: var(--moss); color: #fff; border-radius: 4px; padding: 2px 6px;
+}
