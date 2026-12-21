@@ -297,20 +297,6 @@ class MaterialeTest(TestCase):
                          {"fisier": self._fisier("curs-2.pdf")})
         self.assertContains(self.client.get(reverse("curs_detaliu", args=[self.curs.pk])), "curs-2.pdf")
 
-    def test_pdf_are_previzualizare(self):
-        self.client.post(reverse("material_nou", args=[self.curs.pk]),
-                         {"fisier": self._fisier("curs-3.pdf")})
-        raspuns = self.client.get(reverse("curs_detaliu", args=[self.curs.pk]))
-        self.assertContains(raspuns, "<iframe")
-        self.assertNotContains(raspuns, "disponibilă doar pentru PDF")
-
-    def test_powerpoint_are_nota_in_loc_de_previzualizare(self):
-        self.client.post(reverse("material_nou", args=[self.curs.pk]),
-                         {"fisier": self._fisier("prezentare.pptx")})
-        raspuns = self.client.get(reverse("curs_detaliu", args=[self.curs.pk]))
-        self.assertNotContains(raspuns, "<iframe")
-        self.assertContains(raspuns, "disponibilă doar pentru PDF")
-
     def test_stergere_material_sterge_si_fisierul(self):
         self.client.post(reverse("material_nou", args=[self.curs.pk]),
                          {"fisier": self._fisier("de-sters.pdf")})

@@ -49,14 +49,6 @@
       <span class="ext">{{ m.extensie }}</span>
       <a href="{{ m.fisier.url }}" target="_blank" rel="noopener">{{ m.nume_afisare }}</a>
       <small>{{ m.incarcat_la|date:"d.m.Y H:i" }} · {{ m.dimensiune_kb }} KB</small>
-      {% if m.extensie == "PDF" %}
-      <details class="previzualizare">
-        <summary>Previzualizare</summary>
-        <iframe src="{{ m.fisier.url }}" title="Previzualizare: {{ m.nume_afisare }}" loading="lazy"></iframe>
-      </details>
-      {% else %}
-      <p class="nota-fisier">Previzualizarea este disponibilă doar pentru PDF. Deschide fișierul ca să-l vezi.</p>
-      {% endif %}
       <form method="post" action="{% url 'material_sterge' m.pk %}" onsubmit="return confirm('Ștergi materialul?');">
         {% csrf_token %}<button class="btn-mic-pericol">Șterge</button>
       </form>
