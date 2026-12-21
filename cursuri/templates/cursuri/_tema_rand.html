@@ -1,0 +1,17 @@
+<tr class="{% if t.depasita %}depasita{% elif t.aproape %}aproape{% endif %}">
+  <td>
+    <form method="post" action="{% url 'tema_bifeaza' t.pk %}">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ request.get_full_path }}">
+      <button class="bifa" title="Bifează ca realizată">{% if t.stare == 'realizata' %}✔{% else %}○{% endif %}</button>
+    </form>
+  </td>
+  <td><a href="{% url 'tema_detaliu' t.pk %}">{{ t.titlu }}</a></td>
+  <td><a href="{% url 'curs_detaliu' t.curs.pk %}">{{ t.curs.nume }}</a></td>
+  <td>{{ t.deadline|date:"d.m.Y H:i" }}</td>
+  <td>
+    <span class="badge {% if t.depasita %}rosu{% elif t.aproape %}galben{% endif %}">
+      {% if t.depasita %}Depășită{% else %}{{ t.get_stare_display }}{% endif %}
+    </span>
+  </td>
+</tr>

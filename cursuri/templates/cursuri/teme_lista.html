@@ -1,0 +1,33 @@
+{% extends 'cursuri/base.html' %}
+{% block titlu %}Teme{% endblock %}
+{% block continut %}
+<div class="antet">
+  <h1>Toate temele</h1>
+  <a class="btn" href="{% url 'tema_nou' %}">+ Temă</a>
+</div>
+
+<form method="get" class="filtre card">
+  <select name="curs">
+    <option value="">Toate cursurile</option>
+    {% for c in cursuri %}
+      <option value="{{ c.pk }}" {% if curs_sel == c.pk|stringformat:"s" %}selected{% endif %}>{{ c.nume }}</option>
+    {% endfor %}
+  </select>
+  <select name="stare">
+    <option value="">Toate stările</option>
+    {% for value, label in stari %}
+      <option value="{{ value }}" {% if stare_sel == value %}selected{% endif %}>{{ label }}</option>
+    {% endfor %}
+  </select>
+  <button class="btn-sec">Filtrează</button>
+</form>
+
+<section class="card">
+  {% if teme %}
+  <table>
+    <thead><tr><th></th><th>Temă</th><th>Curs</th><th>Deadline</th><th>Stare</th></tr></thead>
+    <tbody>{% for t in teme %}{% include 'cursuri/_tema_rand.html' %}{% endfor %}</tbody>
+  </table>
+  {% else %}<p class="gol">Nicio temă găsită.</p>{% endif %}
+</section>
+{% endblock %}

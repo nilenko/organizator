@@ -1,0 +1,45 @@
+{% extends 'cursuri/base.html' %}
+{% block titlu %}{{ curs.nume }}{% endblock %}
+{% block continut %}
+<div class="antet">
+  <div>
+    <h1>{{ curs.nume }}</h1>
+    <p class="subtitlu">{{ curs.profesor|default:"Fără profesor" }}</p>
+  </div>
+  <div class="actiuni">
+    <a class="btn-sec" href="{% url 'curs_editeaza' curs.pk %}">Editează</a>
+    <form method="post" action="{% url 'curs_sterge' curs.pk %}" onsubmit="return confirm('Ștergi cursul și toate temele lui?');">
+      {% csrf_token %}<button class="btn-pericol">Șterge</button>
+    </form>
+  </div>
+</div>
+
+<section class="card">
+  <div class="antet">
+    <h2>Teme</h2>
+    <a class="btn" href="{% url 'tema_nou_curs' curs.pk %}">+ Temă</a>
+  </div>
+  {% if teme %}
+  <table>
+    <thead><tr><th></th><th>Temă</th><th>Curs</th><th>Deadline</th><th>Stare</th></tr></thead>
+    <tbody>{% for t in teme %}{% include 'cursuri/_tema_rand.html' %}{% endfor %}</tbody>
+  </table>
+  {% else %}<p class="gol">Nicio temă pentru acest curs.</p>{% endif %}
+</section>
+
+<section class="card">
+  <h2>Notițe despre curs</h2>
+  <form method="post" action="{% url 'notita_curs' curs.pk %}" class="formular-notita">
+    {% csrf_token %}
+    {{ form_notita.text }}
+    <button class="btn">Salvează notița</button>
+  </form>
+  {% for n in notite %}
+  <div class="notita">
+    <p>{{ n.text|linebreaksbr }}</p>
+    <small>{{ n.creata_la|date:"d.m.Y H:i" }}</small>
+    <form method="post" action="{% url 'notita_sterge' n.pk %}">{% csrf_token %}<button class="btn-mic-pericol">Șterge</button></form>
+  </div>
+  {% empty %}<p class="gol">Nicio notiță.</p>{% endfor %}
+</section>
+{% endblock %}

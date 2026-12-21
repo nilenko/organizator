@@ -1,0 +1,6 @@
+# mediu virtual și cache
+.venv/
+__pycache__/
+*.pyc
+# baza de date locală (se creează cu migrate)
+db.sqlite3

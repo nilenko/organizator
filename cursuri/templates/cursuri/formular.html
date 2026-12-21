@@ -1,0 +1,15 @@
+{% extends 'cursuri/base.html' %}
+{% block titlu %}{{ titlu }}{% endblock %}
+{% block continut %}
+<h1>{{ titlu }}</h1>
+<section class="card">
+  <form method="post" class="formular">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <div class="actiuni">
+      <button class="btn">Salvează</button>
+      <a class="btn-sec" href="javascript:history.back()">Înapoi</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

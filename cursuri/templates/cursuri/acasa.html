@@ -1,0 +1,28 @@
+{% extends 'cursuri/base.html' %}
+{% block titlu %}Acasă{% endblock %}
+{% block continut %}
+<section class="hero">
+  <h1>Organizatorul meu</h1>
+  <p>{{ nr_cursuri }} cursuri · {{ nr_realizate }} teme realizate</p>
+</section>
+
+<section class="card">
+  <h2>Urgente (depășite sau în următoarele 3 zile)</h2>
+  {% if urgente %}
+  <table>
+    <thead><tr><th></th><th>Temă</th><th>Curs</th><th>Deadline</th><th>Stare</th></tr></thead>
+    <tbody>{% for t in urgente %}{% include 'cursuri/_tema_rand.html' %}{% endfor %}</tbody>
+  </table>
+  {% else %}<p class="gol">Nimic urgent.</p>{% endif %}
+</section>
+
+<section class="card">
+  <h2>Teme viitoare</h2>
+  {% if viitoare %}
+  <table>
+    <thead><tr><th></th><th>Temă</th><th>Curs</th><th>Deadline</th><th>Stare</th></tr></thead>
+    <tbody>{% for t in viitoare %}{% include 'cursuri/_tema_rand.html' %}{% endfor %}</tbody>
+  </table>
+  {% else %}<p class="gol">Nicio temă viitoare.</p>{% endif %}
+</section>
+{% endblock %}

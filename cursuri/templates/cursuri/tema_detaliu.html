@@ -1,0 +1,47 @@
+{% extends 'cursuri/base.html' %}
+{% block titlu %}{{ tema.titlu }}{% endblock %}
+{% block continut %}
+<div class="antet">
+  <div>
+    <h1>{{ tema.titlu }}</h1>
+    <p class="subtitlu">
+      Curs: <a href="{% url 'curs_detaliu' tema.curs.pk %}">{{ tema.curs.nume }}</a>
+    </p>
+  </div>
+  <div class="actiuni">
+    <form method="post" action="{% url 'tema_bifeaza' tema.pk %}">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ request.get_full_path }}">
+      <button class="btn">{% if tema.stare == 'realizata' %}Marchează ca nerealizată{% else %}Marchează ca realizată{% endif %}</button>
+    </form>
+    <a class="btn-sec" href="{% url 'tema_editeaza' tema.pk %}">Editează</a>
+    <form method="post" action="{% url 'tema_sterge' tema.pk %}" onsubmit="return confirm('Ștergi tema?');">
+      {% csrf_token %}<button class="btn-pericol">Șterge</button>
+    </form>
+  </div>
+</div>
+
+<section class="card">
+  <p><strong>Deadline:</strong> {{ tema.deadline|date:"d.m.Y H:i" }}
+    <span class="badge {% if tema.depasita %}rosu{% elif tema.aproape %}galben{% endif %}">
+      {% if tema.depasita %}Depășită{% else %}{{ tema.get_stare_display }}{% endif %}
+    </span></p>
+  {% if tema.descriere %}<p>{{ tema.descriere|linebreaksbr }}</p>{% endif %}
+</section>
+
+<section class="card">
+  <h2>Notițe</h2>
+  <form method="post" action="{% url 'notita_tema' tema.pk %}" class="formular-notita">
+    {% csrf_token %}
+    {{ form_notita.text }}
+    <button class="btn">Salvează notița</button>
+  </form>
+  {% for n in notite %}
+  <div class="notita">
+    <p>{{ n.text|linebreaksbr }}</p>
+    <small>{{ n.creata_la|date:"d.m.Y H:i" }}</small>
+    <form method="post" action="{% url 'notita_sterge' n.pk %}">{% csrf_token %}<button class="btn-mic-pericol">Șterge</button></form>
+  </div>
+  {% empty %}<p class="gol">Nicio notiță.</p>{% endfor %}
+</section>
+{% endblock %}
